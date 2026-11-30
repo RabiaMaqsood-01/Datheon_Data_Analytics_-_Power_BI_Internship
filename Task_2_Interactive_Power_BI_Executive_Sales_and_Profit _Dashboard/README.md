@@ -60,7 +60,7 @@ Total Sales, Total Profit, Profit Margin %, Total Orders, YoY Sales Growth % and
 
 ### 1. Executive Overview
 
-![Executive Overview](Screenshorts/Page_01_Executive_Sales_and_Profit_Dashboard_Overview.png)
+![Executive Overview](Screenshots/Page_01_Executive_Sales_and_Profit_Dashboard_Overview.png)
 
 - Four KPI cards show total sales (2.30M), total profit (286K), profit margin (12.5%) and total orders (5,009), filtered by date, region and segment.
 - Sales and profit have grown every year since 2016, but the margin dipped from 13.4% in 2017 to 12.7% in 2018.
@@ -69,7 +69,7 @@ Total Sales, Total Profit, Profit Margin %, Total Orders, YoY Sales Growth % and
 
 ### 2. Product Profitability
 
-![Product Profitability](Screenshorts/Page_02_Product_Profitability.png)
+![Product Profitability](Screenshots/Page_02_Product_Profitability.png)
 
 - Profit margin falls as the discount rises: it is positive up to a 20% discount and negative in every band above it, down to -119.2% in the 51-80% band.
 - The profit waterfall shows Copiers, Phones and Accessories as the top earners, while Tables, Bookcases and Supplies lose money.
@@ -78,7 +78,7 @@ Total Sales, Total Profit, Profit Margin %, Total Orders, YoY Sales Growth % and
 
 ### 3. Customer Insights
 
-![Customer Insights](Screenshorts/Page_03_Customer_Insights.png)
+![Customer Insights](Screenshots/Page_03_Customer_Insights.png)
 
 - The business has 793 customers, who place about 6.3 orders each, with an average order value of about 459.
 - The 10 least profitable customers each lose between 1.7K and 6.6K, and the scatter plot shows how some large customers still generate losses.
