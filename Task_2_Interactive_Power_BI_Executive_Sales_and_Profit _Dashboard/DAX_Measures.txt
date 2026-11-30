@@ -1,0 +1,84 @@
+EXECUTIVE SALES & PROFIT DASHBOARD - DAX MEASURES
+Tool: Power BI Desktop
+
+
+-- CORE MEASURES --
+
+Total Sales = SUM('Fact Orders'[Sales])
+
+Total Profit = SUM('Fact Orders'[Profit])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+Total Orders = DISTINCTCOUNT('Fact Orders'[Order ID])
+
+Avg Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+Avg Discount % = AVERAGE('Fact Orders'[Discount])
+
+
+-- TIME INTELLIGENCE --
+
+Sales PY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Dim Date'[Date]))
+
+YoY Sales Growth % = DIVIDE([Total Sales] - [Sales PY], [Sales PY])
+
+Profit PY = CALCULATE([Total Profit], SAMEPERIODLASTYEAR('Dim Date'[Date]))
+
+YoY Profit Growth % = DIVIDE([Total Profit] - [Profit PY], [Profit PY])
+
+
+-- CUSTOMER MEASURES --
+
+Total Customers = DISTINCTCOUNT('Fact Orders'[Customer ID])
+
+Avg Orders per Customer = DIVIDE([Total Orders], [Total Customers], 0)
+
+
+-- PRODUCT MEASURES --
+
+Loss-Making Sub-Categories =
+COUNTROWS(
+    FILTER(VALUES('Dim Product'[Sub-Category]), [Total Profit] < 0)
+)
+
+Loss-Making Sub-Category =
+CONCATENATEX(
+    FILTER(VALUES('Dim Product'[Sub-Category]), [Total Profit] < 0),
+    'Dim Product'[Sub-Category],
+    ", ",
+    'Dim Product'[Sub-Category], ASC
+)
+
+
+-- CALCULATED COLUMN: FACT ORDERS --
+
+Discount Band =
+SWITCH(
+    TRUE(),
+    'Fact Orders'[Discount] = 0, "0%",
+    'Fact Orders'[Discount] <= 0.1, "1-10%",
+    'Fact Orders'[Discount] <= 0.2, "11-20%",
+    'Fact Orders'[Discount] <= 0.3, "21-30%",
+    'Fact Orders'[Discount] <= 0.4, "31-40%",
+    'Fact Orders'[Discount] <= 0.5, "41-50%",
+    "51-80%"
+)
+
+
+-- CALCULATED TABLE: DATE DIMENSION --
+
+Dim Date =
+ADDCOLUMNS(
+    CALENDAR(DATE(2015,1,1), DATE(2018,12,31)),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Year-Month", FORMAT([Date], "YYYY-MM"),
+    "Quarter", "Q" & QUARTER([Date])
+)
+
+
+-- CALCULATED COLUMN: DIM DATE --
+
+Month Start = DATE(YEAR('Dim Date'[Date]), MONTH('Dim Date'[Date]), 1)
