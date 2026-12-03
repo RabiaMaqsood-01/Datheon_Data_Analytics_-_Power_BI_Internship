@@ -1,0 +1,40 @@
+==============================================================
+DAX MEASURES: Customer Cohort & Churn Analytics (Power BI)
+Table name: telco_Customer_Churn
+==============================================================
+
+--------------------------------------------------------------
+CUSTOMER MEASURES
+--------------------------------------------------------------
+
+// Number of customers (one row per customer)
+Total Customers = COUNTROWS(telco_Customer_Churn)
+
+// Customers who cancelled; COALESCE shows 0 instead of blank
+Churned Customers = COALESCE(CALCULATE(COUNTROWS(telco_Customer_Churn), telco_Customer_Churn[Churn] = "Yes"), 0)
+
+// Share of customers who churned
+Churn Rate = DIVIDE([Churned Customers], [Total Customers])
+
+// Overall churn rate; ALL() ignores slicers and filters
+Baseline Churn Rate = CALCULATE([Churn Rate], ALL(telco_Customer_Churn))
+
+// Segment churn rate minus the overall churn rate
+Churn vs Baseline = [Churn Rate] - [Baseline Churn Rate]
+
+--------------------------------------------------------------
+REVENUE MEASURES (MRR = monthly recurring revenue)
+--------------------------------------------------------------
+
+// Monthly revenue from all customers
+Total MRR = SUM(telco_Customer_Churn[MonthlyCharges])
+
+// Monthly revenue lost to churned customers
+Churned MRR = CALCULATE(SUM(telco_Customer_Churn[MonthlyCharges]), telco_Customer_Churn[Churn] = "Yes")
+
+// Monthly revenue from customers still active
+Active MRR = [Total MRR] - [Churned MRR]
+
+// Share of monthly revenue lost to churn (shown on the "Revenue Lost" card)
+Churned MRR % = DIVIDE([Churned MRR], [Total MRR])
+
