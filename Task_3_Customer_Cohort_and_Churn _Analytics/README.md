@@ -31,8 +31,8 @@ A single-page, interactive Power BI dashboard with five KPI cards, six slicers (
 
 IBM Telco Customer Churn dataset, provided by Datheon.
 
-- [Original dataset](Dataset/telco_customer_churn.csv)
-- [Clean dataset](Clean%20Dataset/Clean_telco_customer_churn.csv)
+- [Original dataset](Dataset/)
+- [Clean dataset](Clean%20Dataset/)
 ---
 
 ## Visual Results
