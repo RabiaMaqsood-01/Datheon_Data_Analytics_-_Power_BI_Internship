@@ -27,57 +27,68 @@ A single-page, interactive Power BI dashboard with five KPI cards, six slicers (
 **Churn drivers (odds ratios, all other factors held constant):** a two-year contract lowers churn odds by 75% (0.25) and a one-year contract by about 50% (0.51), compared with month-to-month. Fiber optic roughly doubles the odds versus DSL (1.97). Electronic check (1.47), paperless billing (1.48) and senior citizen status (1.30) raise the odds, while tech support (0.68) and longer tenure lower them.
 
 ---
+## Data Source
+
+IBM Telco Customer Churn dataset, provided by Datheon.
+
+- [Original dataset](Dataset/telco_customer_churn.csv)
+- [Clean dataset](Clean%20Dataset/Clean_telco_customer_churn.csv)
+---
 
 ## Visual Results
 
-### 1. Cohort Retention Matrix: Churn by Tenure and Contract
-<p align="center">
-  <img src="Graphs/01_heatmap_tenure_contract.png" alt="Churn rate by tenure cohort and contract type" width="650">
-</p>
+### Where Churn Happens and Why
 
-Contract type matters more than tenure: month-to-month churn is 51.4% in the first year and still 22.2% after five years, while two-year contracts stay below 4% at every tenure.
+<table width="100%">
+  <tr>
+    <td align="center" width="25%">
+      <a href="Graphs/01_heatmap_tenure_contract.png"><img src="Graphs/01_heatmap_tenure_contract.png" alt="Churn rate by tenure cohort and contract type" width="100%"></a>
+      <br><sub><b>Tenure Cohort x Contract</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="Graphs/02_heatmap_internet_techsupport.png"><img src="Graphs/02_heatmap_internet_techsupport.png" alt="Churn rate by internet service and tech support" width="100%"></a>
+      <br><sub><b>Internet Service x Tech Support</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="Graphs/03_heatmap_payment_contract.png"><img src="Graphs/03_heatmap_payment_contract.png" alt="Churn rate by payment method and contract type" width="100%"></a>
+      <br><sub><b>Payment Method x Contract</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="Graphs/07_churn_drivers_odds_ratio.png"><img src="Graphs/07_churn_drivers_odds_ratio.png" alt="Odds ratios from logistic regression" width="100%"></a>
+      <br><sub><b>Churn Drivers (Odds Ratios)</b></sub>
+    </td>
+  </tr>
+</table>
 
-### 2. Churn by Internet Service and Tech Support
-<p align="center">
-  <img src="Graphs/02_heatmap_internet_techsupport.png" alt="Churn rate by internet service and tech support" width="650">
-</p>
+- **Tenure x Contract (cohort retention matrix):** contract type matters more than tenure. Month-to-month churn is 51.4% in the first year and still 22.2% after five years, while two-year contracts stay below 4% at every tenure.
+- **Internet Service x Tech Support:** Fiber optic customers without tech support churn at 49.4%, against 22.6% with it. DSL shows the same pattern (27.8% vs 9.7%).
+- **Payment Method x Contract:** electronic check has the highest churn in every contract type (53.7% month-to-month, 18.4% one-year, 7.7% two-year).
+- **Churn Drivers:** contract type and Fiber optic are the strongest drivers. Red marks higher churn risk, blue lower risk, and gray no reliable effect.
 
-Fiber optic customers without tech support churn at 49.4%, against 22.6% for Fiber customers with it. DSL shows the same pattern (27.8% vs 9.7%).
+### How Long Customers Stay (Kaplan-Meier Retention Curves)
 
-### 3. Churn by Payment Method and Contract
-<p align="center">
-  <img src="Graphs/03_heatmap_payment_contract.png" alt="Churn rate by payment method and contract type" width="650">
-</p>
+<table width="100%">
+  <tr>
+    <td align="center" width="33%">
+      <a href="Graphs/04_retention_by_contract.png"><img src="Graphs/04_retention_by_contract.png" alt="Kaplan-Meier retention curves by contract type" width="100%"></a>
+      <br><sub><b>By Contract</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="Graphs/05_retention_by_internet.png"><img src="Graphs/05_retention_by_internet.png" alt="Kaplan-Meier retention curves by internet service" width="100%"></a>
+      <br><sub><b>By Internet Service</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="Graphs/06_retention_by_payment.png"><img src="Graphs/06_retention_by_payment.png" alt="Kaplan-Meier retention curves by payment method" width="100%"></a>
+      <br><sub><b>By Payment Method</b></sub>
+    </td>
+  </tr>
+</table>
 
-Electronic check has the highest churn in every contract type (53.7% month-to-month, 18.4% one-year, 7.7% two-year).
+- **By Contract:** after 12 months, 70.3% of month-to-month customers remain, against 99.1% on one-year and 100% on two-year contracts. At 48 months the figures are 39.7%, 91.7% and 99.6%.
+- **By Internet Service:** Fiber optic customers retain worse than DSL, with 58.1% remaining at 48 months against 78.5% for DSL.
+- **By Payment Method:** electronic check customers retain worst (49.3% at 48 months), while automatic payment methods retain 84.7% to 85.5%.
 
-### 4. Retention Curves by Contract
-<p align="center">
-  <img src="Graphs/04_retention_by_contract.png" alt="Kaplan-Meier retention curves by contract type" width="650">
-</p>
-
-After 12 months, 70.3% of month-to-month customers remain, against 99.1% on one-year and 100% on two-year contracts. At 48 months the figures are 39.7%, 91.7% and 99.6%.
-
-### 5. Retention Curves by Internet Service
-<p align="center">
-  <img src="Graphs/05_retention_by_internet.png" alt="Kaplan-Meier retention curves by internet service" width="650">
-</p>
-
-Fiber optic customers retain worse than DSL: 58.1% remain at 48 months, against 78.5% for DSL.
-
-### 6. Retention Curves by Payment Method
-<p align="center">
-  <img src="Graphs/06_retention_by_payment.png" alt="Kaplan-Meier retention curves by payment method" width="650">
-</p>
-
-Electronic check customers retain worst (49.3% at 48 months), while automatic payment methods retain 84.7% to 85.5%.
-
-### 7. Churn Drivers: Odds Ratios from Logistic Regression
-<p align="center">
-  <img src="Graphs/07_churn_drivers_odds_ratio.png" alt="Odds ratios from logistic regression" width="650">
-</p>
-
-Contract type and Fiber optic are the strongest drivers. Red marks higher churn risk, blue lower risk, and gray no reliable effect.
+*Click any image to open it full size.*
 
 ---
 
@@ -87,8 +98,8 @@ Contract type and Fiber optic are the strongest drivers. Red marks higher churn 
 2. **Move month-to-month customers to longer contracts** with a discount, starting with the first 12 months.
 3. **Move electronic check payers to autopay** with a small switching credit.
 4. **Launch a first-year onboarding program** with outreach at months 1, 3 and 6.
-
-Expected impacts are estimates and should be confirmed with a pilot and a control group. Full detail, including the finding, expected impact and KPI for each recommendation, is in the [Churn Analysis Report (PDF)](Report/Telco_Churn_Analysis_Report.pdf).
+   
+Expected impacts are estimates and should be confirmed with a pilot and a control group. Full detail, including the finding, expected impact and KPI for each recommendation, is in the [Churn Analysis Report](Report/).
 
 ---
 
@@ -147,20 +158,6 @@ Task_3_Customer_Cohort_and_Churn_Analytics/
     └── Customer_Churn_and_Cohort_Analysis_Dashboard.png
 ```
 
----
-
-## Deliverables
-
-| Deliverable | File |
-|---|---|
-| Cohort retention matrix visualization | [Tenure x contract heatmap](Graphs/01_heatmap_tenure_contract.png), [retention curves](Graphs/04_retention_by_contract.png) |
-| Churn analysis report with recommendations | [Report (PDF)](Report/Telco_Churn_Analysis_Report.pdf) |
-| Power BI dashboard | [PDF export](Dashboard/Customer%20Cohort%20%26%20Churn%20Analytics.pdf), [.pbix file](Dashboard/Customer%20Cohort%20%26%20Churn%20Analytics.pbix) (open in Power BI Desktop) |
-| DAX measures used in the dashboard | [DAX_Measures.txt](DAX_Measures.txt) |
-| Full analysis | [Notebook](Notebook/Task_3_Customer_Cohort_and_Churn__Analytics.ipynb) |
-
----
-
 ## How to Run
 
 1. Install the libraries:
@@ -173,15 +170,5 @@ Task_3_Customer_Cohort_and_Churn_Analytics/
 
 ---
 
-## Data Source
-
-IBM Telco Customer Churn dataset, provided by Datheon ([original download link](https://www.datheon.in/datasets/telco_customer_churn.csv)).
-
-| File | Description |
-|---|---|
-| [Dataset/telco_customer_churn.csv](Dataset/telco_customer_churn.csv) | Original dataset (7,043 customers, 21 columns) |
-| [Clean Dataset/Clean_telco_customer_churn.csv](Clean%20Dataset/Clean_telco_customer_churn.csv) | Cleaned dataset used for the Power BI dashboard (includes tenure cohorts, charge bands and the churn flag) |
-
----
 
 *Prepared by Rabia Maqsood | Datheon Data Analytics & Power BI Internship*
