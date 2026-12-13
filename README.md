@@ -7,8 +7,8 @@ Projects completed by **Rabia Maqsood** for the Datheon Data Analytics & Power B
 | Task | Project | Tools | Status |
 |------|---------|-------|--------|
 | 1 | [Exploratory Data Analysis on Superstore Retail Sales](Task-1_Exploratory_Data_Analysis_EDA_on_Superstore_Retail_Sales) | Python, Pandas, Matplotlib, Seaborn, Jupyter Notebook | Completed |
-| 2 | [Interactive Power BI Executive Sales & Profit Dashboard](Task_2_Interactive_Power_BI_Executive_Sales_and_Profit_Dashboard) | Power BI, DAX, Power Query | Completed |
-| 3 | [Customer Cohort & Churn Analytics](Task_3_Customer_Cohort_and_Churn_Analytics) | Python, Pandas, Lifelines, Statsmodels, Scikit-learn, Power BI, DAX | Completed |
+| 2 | [Interactive Power BI Executive Sales & Profit Dashboard](Task_2_Interactive_Power_BI_Executive_Sales_and_Profit%20_Dashboard) | Power BI, DAX, Power Query | Completed |
+| 3 | [Customer Cohort & Churn Analytics](Task_3_Customer_Cohort_and_Churn%20_Analytics) | Python, Pandas, Lifelines, Statsmodels, Scikit-learn, Power BI, DAX | Completed |
 | 4 | [Corporate Financial & Margin Performance Dashboard](Task_4_Corporate_Financial_and_Margin_Performance_Dashboard) | Power BI, DAX, Power Query | Completed |
 
 ---
@@ -35,7 +35,7 @@ A three-page interactive Power BI dashboard (Executive Overview, Product Profita
 - 2.30M in sales and 286K in profit (12.5% margin) across 5,009 orders and 793 customers.
 - Margin turns negative above a 20% discount, and Tables, Bookcases and Supplies are the loss-making sub-categories.
 
-[View Task 2 details, screenshots, PDF and Power BI file](Task_2_Interactive_Power_BI_Executive_Sales_and_Profit_Dashboard)
+[View Task 2 details, screenshots, PDF and Power BI file](Task_2_Interactive_Power_BI_Executive_Sales_and_Profit%20_Dashboard)
 
 ---
 
@@ -48,7 +48,7 @@ Analysed telecom customer retention, cohort behaviour and churn drivers across 7
 - Month-to-month contracts churn at 42.7% vs. 11.3% (one-year) and 2.8% (two-year); the highest-risk segment (fiber optic, no tech support, month-to-month) hits 58% churn and accounts for ~63% of lost monthly revenue.
 - Electronic check users churn at 45.3% (vs. 15%–19% for other methods); controlling for all factors, two-year contracts cut churn odds by 75% (OR 0.25) while fiber optic nearly doubles them (OR 1.97).
 
-[View Task 3 details, notebooks, charts and Power BI dashboard](Task_3_Customer_Cohort_and_Churn_Analytics)
+[View Task 3 details, notebooks, charts and Power BI dashboard](Task_3_Customer_Cohort_and_Churn%20_Analytics)
 
 ---
 
